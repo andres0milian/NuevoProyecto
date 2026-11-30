@@ -1,0 +1,157 @@
+tablas y tiempo de depuracion:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+en el JCL: de MOBPRD1.R01.I2G8P01.PARMFTPO
+sicat.telcel.com (e=08                                  
+svdep01          Svdep01Ñ                               
+cd dg/filepagos                                         
+locsite lrecl=133 filetype=seq recfm=fb                 
+get R0101561754200324.txt 'MOBPRD1.R01.I2G8P01.FILEDPGI'
+quit                                                    
+
+
+
+
+
+en el correo:: 
+Usuario aplicación de pagos: svpag01
+Usuario depga: svdep01
+
+
+
+
+21/03/2024 definicion de LU's
+TNPRD1 respaldo  TNPRD1B1
+1.respaldo de TCPIP.TCPPARMS(TNPRD1)
+2. DEFINIR EN LUGROUP T8055CAR LU88K736..LU88K786 ENDLUGROUP
+3. AGREGAR IPGROUP 
+	IPGROUP                              
+	REGIONK060 255.255.255.0:10.171.55.0 
+	ENDIPGROUP                           
+4. VALIDAR QUE NO SE REPITAN LAS LU'S
+5. ACTIVAR EL NODO VTAM   (PRIMERO ACTIVAR NODO VTAM)
+	VARY NET,ID=T8055CAR,ACT,SCOPE=ALL 
+6. DESDE NETVIEW PROD1  (OBEY)  DESPUES DE LAS 18:00
+V TCPIP,TN3270,O,DSN=TCPIP.TCPPARMS(TNPRD1)
+
+cuando no hay broncas envia este mensaje
+
+18:11:20.54 STC23896 00000010  EZZ6044I TN3270 PROFILE PROCESSING BEGINNING FOR 
+                 899 00000010              TCPIP.TCPPARMS(TNPRD1)               
+                 899 00000010  EZZ6045I TN3270 PROFILE PROCESSING COMPLETE FOR F
+                 899 00000010              TCPIP.TCPPARMS(TNPRD1)               
+                 899 00000010  EZZ6038I TN3270 COMMAND OBEYFILE  COMPLETE       
+
+
+
+validar
+d tcpip,tn3270,object,id=T8055CAR
+
+VALIDAR NUMERO DE LU'S EN TELNET
+D TCPIP,TN3270,OBJECT,ID=T8010CAV 
+
+
+
+
+RACF DEFINIR LA AUTORIDAD DE LOS NODOS
+
+T8055CAR LU88K736..LU88K785
+T8010CAV LU88K810..LU88K859
+
+
+
+
+
+DEFINICIONES NUEVAS EN TCP/IP
+LUGROUP T8055CAR LU88K736..LU88K785 ENDLUGROUP 
+LUGROUP T8010CAV LU88K810..LU88K859 ENDLUGROUP 
+
+
+IPGROUP                             
+REGIONK060 255.255.255.0:10.171.55.0
+ENDIPGROUP                          
+IPGROUP                             
+REGIONK061 255.255.255.0:10.172.10.0
+ENDIPGROUP                          
+
+LUMAP T8055CAR REGIONK060 
+LUMAP T8010CAV REGIONK061 
+
+
+
+
+
+
+
+REPORTE 
+LUGROUP T8063CAL LU88K701..LU88K716 ENDLUGROUP 
+
+
+USUARIO: TOPX121 
+READ    CRECOBR8
+READ    GTERMI08
+READ    MOBILER8
+READ    SISTREG8
+
+
+
+
+perfil isable
+FTPSI    USE              NONE   
+GDIVI3BD USE              NONE   
+GDIVI3CO USE              NONE   
+GDIVI3MI USE              NONE   
+GDIVI3SO USE              NONE   
+
+
+
+
+10G
+10.252.13.145
+10.252.13.146
+
+1G
+10.252.13.147
+10.252.13.148
+
+
+
+
+
+
+
+TSO
+Se solicita el usuario vi33ac5 con los perfiles:
+	GDIVI3BD,GDIVI3CO,GDIVI3MI,GDIVI3SO,GNAMOBIL
+
+
+
+
+
+
+
+
+
+
+
+
+
+

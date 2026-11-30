@@ -1,0 +1,35 @@
+alicreate "zvmtest_p1", "c0:50:76:c6:4d:80:00:00"
+alicreate "zvmtest_p2", "c0:50:76:c6:4d:80:00:e0"
+alicreate "zvmtest_p3", "c0:50:76:c6:4d:80:01:c0"
+alicreate "zvmtest_p4", "c0:50:76:c6:4d:80:02:a0"
+
+
+alicreate "vmora1_p1", "c0:50:76:c6:4d:80:00:04"
+alicreate "vmora1_p2", "c0:50:76:c6:4d:80:00:e4"
+alicreate "vmora1_p3", "c0:50:76:c6:4d:80:01:c4"
+alicreate "vmora1_p4", "c0:50:76:c6:4d:80:02:a4"
+
+
+alicreate "vmora2_p1", "c0:50:76:c6:4d:80:00:08"
+alicreate "vmora2_p2", "c0:50:76:c6:4d:80:00:e8"
+alicreate "vmora2_p3", "c0:50:76:c6:4d:80:01:c8"
+alicreate "vmora2_p4", "c0:50:76:c6:4d:80:02:a8"
+
+zonecreate "FS7200_vmtest_1","zvmtest_p1;fs73_c1_t1_p1_w1;fs73_c1_t1_p1_w2;fs73_c2_t1_p1_w1;fs73_c2_t1_p1_w2"
+zonecreate "FS7200_vmtest_2","zvmtest_p2;fs73_c1_t2_p1_w2;fs73_c2_t2_p1_w1;fs73_c2_t2_p1_w2;fs73_c1_t2_p1_w1"
+zonecreate "FS7200_vmtest_3","zvmtest_p3;fs73_c1_t2_p1_w1;fs73_c1_t2_p1_w2;fs73_c2_t2_p1_w1;fs73_c2_t2_p1_w2"
+zonecreate "FS7200_vmtest_4","zvmtest_p4;fs73_c1_t1_p1_w1;fs73_c1_t1_p1_w2;fs73_c2_t1_p1_w1;fs73_c2_t1_p1_w2"
+
+zonecreate "FS7200_vmora1_1","zvmora1_p1;fs73_c1_t1_p1_w1;fs73_c1_t1_p1_w2;fs73_c2_t1_p1_w1;fs73_c2_t1_p1_w2"
+zonecreate "FS7200_vmora1_2","zvmora1_p2;fs73_c1_t2_p1_w2;fs73_c2_t2_p1_w1;fs73_c2_t2_p1_w2;fs73_c1_t2_p1_w1"
+zonecreate "FS7200_vmora1_3","zvmora1_p3;fs73_c1_t2_p1_w1;fs73_c1_t2_p1_w2;fs73_c2_t2_p1_w1;fs73_c2_t2_p1_w2"
+zonecreate "FS7200_vmora1_4","zvmora1_p4;fs73_c1_t1_p1_w1;fs73_c1_t1_p1_w2;fs73_c2_t1_p1_w1;fs73_c2_t1_p1_w2"
+
+
+zonecreate "FS7200_vmora2_1","zvmora2_p1;fs73_c1_t1_p1_w1;fs73_c1_t1_p1_w2;fs73_c2_t1_p1_w1;fs73_c2_t1_p1_w2"
+zonecreate "FS7200_vmora2_2","zvmora2_p2;fs73_c1_t2_p1_w2;fs73_c2_t2_p1_w1;fs73_c2_t2_p1_w2;fs73_c1_t2_p1_w1"
+zonecreate "FS7200_vmora2_3","zvmora2_p3;fs73_c1_t2_p1_w1;fs73_c1_t2_p1_w2;fs73_c2_t2_p1_w1;fs73_c2_t2_p1_w2"
+zonecreate "FS7200_vmora2_4","zvmora2_p4;fs73_c1_t1_p1_w1;fs73_c1_t1_p1_w2;fs73_c2_t1_p1_w1;fs73_c2_t1_p1_w2"
+
+cfgadd "TelcelPoc","FS7200_vmtest_1;FS7200_vmtest_2;FS7200_vmtest_3;FS7200_vmtest_4;FS7200_vmora1_1;FS7200_vmora1_2;FS7200_vmora1_3;FS7200_vmora1_4;FS7200_vmora2_1;FS7200_vmora2_2;FS7200_vmora2_3;FS7200_vmora2_4"
+
